@@ -84,6 +84,12 @@ namespace Personal_Budget_Tracker
         {
             return Username == username && Password == password;
         }
+
+
+        // Move common methods to UserBase!
+        // DRY principle
+        public void ShowSaldo() { }
+        public void ExitApp() { }
     }
 
 }
