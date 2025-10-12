@@ -67,14 +67,15 @@ namespace Personal_Budget_Tracker
             string namn = Console.ReadLine();
 
             string password;
-            do // that was what I hade presentation in school, While loops, 
+            do
             {
                 Console.WriteLine("Ange ditt lösenord: ");
                 password = Console.ReadLine();
             } while (!CheckPasswordStrength(password));
 
-            Console.WriteLine("Ange din rol (Admin/Employee): ");
-            string rol = Console.ReadLine();
+            Console.WriteLine("Välj roll:\n1 - Admin\n2 - Anställd ");
+            string val = Console.ReadLine();
+            string rol = val == "1" ? "Admin" : "Anställd";
 
             return new UserBas(namn, password, rol);
         }
@@ -89,7 +90,10 @@ namespace Personal_Budget_Tracker
         // Move common methods to UserBase!
         // DRY principle
         public void ShowSaldo() { }
-        public void ExitApp() { }
+        public void ExitApp()
+        {
+            return;
+        }
     }
 
 }
