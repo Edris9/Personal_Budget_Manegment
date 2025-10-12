@@ -21,18 +21,24 @@ while (true)
             password = Console.ReadLine();
             UserBas user = employeeManager.ValidateCredentials(username, password); // calling the metod from EM to check if user exist ! 
             if (user != null)
+            {
                 Console.WriteLine("Inloggning lyckades!");
 
-
-            if (user.Rol == "Admin")
-            {
-                Admin admin = new Admin(user.Username, "", user.Rol);
-                admin.AdminMenu();
+                if (user.Rol == "Admin")
+                {
+                    Admin admin = new Admin(user.Username, "", user.Rol);
+                    admin.AdminMenu();
+                }
+                else if (user.Rol == "Anställd")
+                {
+                    EmployeeUser employee = new EmployeeUser(user.Username, "", user.Rol);
+                    employee.EmployeeMenu();
+                }
             }
-
-
-
-            Console.WriteLine("Fel användarnamn/lösenord!");
+            else
+            {
+                Console.WriteLine("Fel användarnamn/lösenord!");
+            }
             break;
         case "2":
             employeeManager.AddEmployee(); // declares a new user by create an account 
