@@ -14,21 +14,22 @@ namespace Personal_Budget_Manegment
             
         }
 
-     
+        EmployeeManager employeeManager = new EmployeeManager();
 
         public void AdminMenu()
         {
             Console.WriteLine("Hej " + Username + " status as: " + Rol);
             while (true)
             {
-                Console.WriteLine("1-Visa transaktioner\n2-Visa saldo\n3-Ta bort\n4-Avsluta");
+                Console.WriteLine("1-Visa transaktioner\n2-Visa saldo\n3-Ta bort\n4-Employee Manager Menu\n5-Avsluta");
                 string input = Console.ReadLine();
                 switch (input)
                 {
                     case "1": ShowTransactions(); break;
                     case "2": ShowSaldo(); break;
                     case "3": RemoveTransactions(); break;
-                    case "4": return;
+                    case "4":employeeManager.EmployeeManagerMenu(); break;
+                    case "5": return;
                 }
             }
         }

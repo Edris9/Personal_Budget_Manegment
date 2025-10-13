@@ -28,7 +28,8 @@ namespace Personal_Budget_Manegment
 
                     case "1": AddTransactions(); break;
                     case "2": EditeTransactions(); break;
-                    case "3": return;
+                    case "3": ShowSaldo(); break;
+                    case "4": return;
                 }
             }
         }
