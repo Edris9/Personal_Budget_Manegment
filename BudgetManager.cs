@@ -43,7 +43,7 @@ namespace Personal_Budget_Manegment
             }
         }
 
-        public void RemoveTransaction(Transaction transaction)
+        public void RemoveTransaction()
         {
             Console.WriteLine("Ange transactions ID för att radera: ");
             int GetTId = Convert.ToInt32(Console.ReadLine());

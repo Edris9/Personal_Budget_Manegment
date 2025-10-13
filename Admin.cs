@@ -19,16 +19,22 @@ namespace Personal_Budget_Manegment
 
         public void AdminMenu()
         {
+
             Console.WriteLine("Hej " + Username + " status as: " + Rol);
+            Console.WriteLine("------------------------------------------");
             while (true)
             {
-                Console.WriteLine("1- Visa transaktioner\n2- Visa saldo\n3- Ta bort\n4- Employee Manager Menu\n5- Redigera transaktion\n6- Avsluta");
+                Console.WriteLine("1 - Visa transaktioner\n2 - Visa saldo\n3 - Ta bort\n4 - Employee Manager Menu\n5 - Redigera transaktion\n6 - Avsluta");
                 string input = Console.ReadLine();
                 switch (input)
                 {
-                    case "1": ShowTransactions(); break;
-                    case "2": ShowSaldo(); break;
-                    case "3": RemoveTransactions(); break;
+                    case "1": BudgetManager.ShowAll(); break;
+                    case "2":
+                        decimal saldo = BudgetManager.CalculateBalance();
+                        Console.WriteLine($"Totalt saldo: {saldo}kr");
+                        break;
+
+                    case "3": BudgetManager.RemoveTransaction(); break;
                     case "4": employeeManager.EmployeeManagerMenu(); break;
                     case "5": BudgetManager.EditTransaction(); break;
                     case "6": return;
@@ -36,28 +42,8 @@ namespace Personal_Budget_Manegment
             }
         }
 
-        public void ShowTransactions()
-        {
-            Console.WriteLine("under process");
-
-        }
-        public void RemoveTransactions()
-        {
-            Console.WriteLine("under process");
-
-        }
-
-
-        public void UpdateTransactions()
-        {
-            Console.WriteLine("under process");
-        }
-
-        public void ShowSaldo()
-        {
-            Console.WriteLine("Under process");
-        }
-
        
+
+
     }
 }
