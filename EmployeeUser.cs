@@ -21,7 +21,7 @@ namespace Personal_Budget_Manegment
             while (true)
 
             {
-                Console.WriteLine("1 - Visa transaktioner\n2 - Visa saldo:");
+                Console.WriteLine("1 - Lägg till transaktion\n2 - Redigera transaktion\n3 - Visa saldo\n4 - Avsluta");
                 string input = Console.ReadLine();
                 switch (input)
                 {
@@ -33,7 +33,7 @@ namespace Personal_Budget_Manegment
                 }
             }
         }
-
+     
         public void AddTransactions()
         {
 
