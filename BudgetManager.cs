@@ -32,5 +32,14 @@ namespace Personal_Budget_Manegment
             transactions.Add(transaction);
             Console.WriteLine("Transaktion tillagd!");
         }
+
+        public void ShowAllTransaction(Transaction transaction)
+        {
+            Console.WriteLine("Alla transactioner: ");
+            foreach(Transaction t in transactions)
+            {
+                t.ShowInfo();
+            }
+        }
     }
 }
