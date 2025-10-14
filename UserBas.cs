@@ -10,7 +10,7 @@ namespace Personal_Budget_Tracker
 {
     internal class UserBas
     {
-        public string Username { get; set; } // deffine  properties the user with name, password and roll
+        public string Username { get; set; } // deffine  properties the user with name, password and rol
         private string Password { get; set; }
         public string Rol { get; set; }
 
