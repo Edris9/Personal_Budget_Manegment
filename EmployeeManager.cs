@@ -15,48 +15,54 @@ namespace Personal_Budget_Tracker
         // vi call our metods from UserBas into this metod 
         // whit add funktion save we those users
 
-
+        // Employee Manager Menu - for managing user accounts (admin only)
+        // Allows admin to: add new employees, remove employees, view all users
         public void EmployeeManagerMenu()
         {
-            while (true)
+            while (true)// Loop until admin chooses to exit (option 4)
             {
                 Console.WriteLine("1 - Add Employee\n2 - Remove Employee\n3 - Show Users\n 4 - Avsluta");
                 string input = Console.ReadLine();
                 switch (input)
                 {
-                    case "1": AddEmployee(); break;
-                    case "2": RemoveEmployee(); break;
-                    case "3": ShowUsers(); break;
-                    case "4": return;
+                    case "1": AddEmployee(); break;// Create new user account
+                    case "2": RemoveEmployee(); break;// Remove user by username
+                    case "3": ShowUsers(); break; // Display all registered users
+                    case "4": return;// Exit to admin menu
                 }
             }
         }
+
+        // Add new employee to the system
+        // Creates a UserBas object, calls CreateAccount() to get user input,
+        // then adds the new user to the users list
         public void AddEmployee()
         {
-            UserBas temp = new UserBas("", "", "");
-            UserBas newUser = temp.CreateAccount();
-            users.Add(newUser);
+            UserBas temp = new UserBas("", "", "");// Temporary object to access CreateAccount method
+            UserBas newUser = temp.CreateAccount();// Get user input and create new user
+            users.Add(newUser); // Add to the users list
         }
 
-        // Remove user from list by the admin
+        // Remove an employee from the system by username
+        // Searches through the users list and removes the matching user
         public void RemoveEmployee()
         {
             Console.WriteLine("Ange användare namn för att tabort: ");
             string Username = Console.ReadLine();
-            UserBas UserToRemove = null;
-
+            UserBas UserToRemove = null;// Variable to store found user
+            // Loop through all users to find matching username
             foreach (UserBas user in users)
             {
                 if(user.Username == Username)
                 {
-                    UserToRemove = user;
-                    break;
+                    UserToRemove = user;// User found
+                    break;// Exit loop early
                 }
 
             }
-            if (Username != null)
+            if (Username != null)// Check if user was found and remove
             {
-                users.Remove(UserToRemove);
+                users.Remove(UserToRemove); // Remove from list
                 Console.WriteLine("Användare borttagen !");
 
             }
@@ -68,6 +74,7 @@ namespace Personal_Budget_Tracker
 
         public void ShowUsers()
         {
+            // for every user in list, we show them all 
             foreach (UserBas user in users) { Console.WriteLine(user.Username); }
         }
 
