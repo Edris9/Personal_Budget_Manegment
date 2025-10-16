@@ -33,6 +33,7 @@ namespace Personal_Budget_Manegment
         public void ShowInfo()
         {
             Console.WriteLine($"{Description} | {Amount}kr | {Category} | {Date} | Skapad av: {CreatedBy} | Transaction ID : {TransactionID} ");
+            Console.WriteLine("-------------------------------------------------------------------------------------------------------------");
         }
     }
 }

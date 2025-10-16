@@ -15,13 +15,49 @@ namespace Personal_Budget_Manegment
 
         // Create a new transaction by getting input from user
         // Returns a Transaction object with all details filled in
+        private static decimal budget = 0; // Budget set by admin
+
+        // Admin sets the budget
+        public void SetBudget()
+        {
+            Console.WriteLine("Ange budget:");
+            budget = decimal.Parse(Console.ReadLine());
+            Console.WriteLine($"Budget satt till: {budget}kr");
+        }
+
+        // Show current budget and balance
+        public void ShowBudgetStatus()
+        {
+            decimal balance = CalculateBalance();
+            decimal spent = 0;
+
+            // Calculate only expenses (negative amounts)
+            foreach (Transaction t in transactions)
+            {
+                if (t.Amount < 0)
+                    spent += Math.Abs(t.Amount); // Add absolute value
+            }
+
+            Console.WriteLine($"Budget: {budget}kr");
+            Console.WriteLine($"Använt (utgifter): {spent}kr");
+            Console.WriteLine($"Kvar: {budget - spent}kr");
+            Console.WriteLine($"Total balans (inkomst - utgift): {balance}kr");
+        }
+
         public Transaction CreateTransaction(string createdBy)
         {
+            Console.WriteLine("Är detta inkomst eller utgift?\n1 - Inkomst\n2 - Utgift");
+            string type = Console.ReadLine();
+
             Console.WriteLine("Ange beskrivning:");
             string description = Console.ReadLine();
 
-            Console.WriteLine("Ange belopp (positivt = inkomst, negativt = utgift):");
+            Console.WriteLine("Ange belopp:");
             decimal amount = decimal.Parse(Console.ReadLine());
+
+            // Make negative if expense
+            if (type == "2")
+                amount = -amount;
 
             Console.WriteLine("Ange kategori (Mat, Transport, Hyra, Inkomst):");
             string category = Console.ReadLine();
@@ -29,7 +65,6 @@ namespace Personal_Budget_Manegment
             Console.WriteLine("Ange datum (YYYY-MM-DD):");
             string date = Console.ReadLine();
 
-            // Return new Transaction object with input data and creator's name
             return new Transaction(description, amount, category, date, createdBy);
         }
 
@@ -102,9 +137,18 @@ namespace Personal_Budget_Manegment
                         Console.Write("Ny beskrivning: ");
                         transactionToEdit.Description = Console.ReadLine();
                         break;
-                    case "2":
+                    case "2": // Edit amount
+                        Console.WriteLine("Är detta inkomst eller utgift?\n1 - Inkomst\n2 - Utgift");
+                        string type = Console.ReadLine();
+
                         Console.WriteLine("Nytt belopp:");
-                        transactionToEdit.Amount = decimal.Parse(Console.ReadLine());
+                        decimal newAmount = decimal.Parse(Console.ReadLine());
+
+                        // Make negative if expense
+                        if (type == "2")
+                            newAmount = -newAmount;
+
+                        transactionToEdit.Amount = newAmount;
                         break;
                     case "3":
                         Console.WriteLine("Ny kategori:");
