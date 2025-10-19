@@ -37,6 +37,7 @@ namespace Personal_Budget_Manegment
                     case "2":// Calculate and show total balance
                         decimal saldo = BudgetManager.CalculateBalance();
                         Console.WriteLine($"Totalt saldo: {saldo}kr");
+                        Console.WriteLine("------------------------------------------");
                         break;
 
                     case "3": BudgetManager.RemoveTransaction(); break;// Remove a transaction by ID
@@ -44,6 +45,7 @@ namespace Personal_Budget_Manegment
                     case "5": BudgetManager.EditTransaction(); break;// Edit existing transaction
                     case "6": BudgetManager.SetBudget(); break;
                     case "7": BudgetManager.ShowBudgetStatus(); break;
+                    case "8": return;// Exit to main menu
                 }
             }
         }
