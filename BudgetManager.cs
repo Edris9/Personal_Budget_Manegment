@@ -23,6 +23,7 @@ namespace Personal_Budget_Manegment
             Console.WriteLine("Ange budget:");
             budget = decimal.Parse(Console.ReadLine());
             Console.WriteLine($"Budget satt till: {budget}kr");
+            Console.WriteLine("------------------------------------------");
         }
 
         // Show current budget and balance
@@ -39,9 +40,13 @@ namespace Personal_Budget_Manegment
             }
 
             Console.WriteLine($"Budget: {budget}kr");
+            Console.WriteLine("------------------------------------------");
             Console.WriteLine($"Använt (utgifter): {spent}kr");
+            Console.WriteLine("------------------------------------------");
             Console.WriteLine($"Kvar: {budget - spent}kr");
+            Console.WriteLine("------------------------------------------");
             Console.WriteLine($"Total balans (inkomst - utgift): {balance}kr");
+            Console.WriteLine("------------------------------------------");
         }
 
         public Transaction CreateTransaction(string createdBy)
@@ -79,6 +84,7 @@ namespace Personal_Budget_Manegment
         public void ShowAll()
         {
             Console.WriteLine("Alla transaktioner:");
+            Console.WriteLine("------------------------------------------");
             foreach (Transaction ta in transactions)
             {
                 ta.ShowInfo();// Display each transaction's details
@@ -103,10 +109,12 @@ namespace Personal_Budget_Manegment
             {
                 transactions.Remove(TransactionToRemove);
                 Console.WriteLine("Transaction borttagen ! ");
+                Console.WriteLine("------------------------------------------");
             }
             else
             {
                 Console.WriteLine("Transaction finns inte. ");
+                Console.WriteLine("------------------------------------------");
             }
         }
 
@@ -162,6 +170,7 @@ namespace Personal_Budget_Manegment
 
                 }
                 Console.WriteLine("Transaktion uppdaterad!");
+                Console.WriteLine("------------------------------------------");
             }
             else
             {
